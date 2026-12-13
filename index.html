@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FleetPro - Fleet Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Login / Register -->
+<div id="auth" class="auth" hidden>
+  <form id="authForm" class="card auth-box">
+    <h1>🚛 FleetPro</h1>
+    <div class="tabs"><button type="button" class="on" data-mode="login">Log in</button><button type="button" data-mode="register">Register</button></div>
+    <label id="nameRow" hidden>Full name<input name="name"></label>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password<input name="pw" type="password" minlength="6" required></label>
+    <button class="btn" id="authBtn">Log in</button>
+    <p class="hint">Demo account: admin@fleetpro.com / admin123</p>
+    <p class="err" id="authErr"></p>
+  </form>
+</div>
+
+<!-- App -->
+<div id="app" hidden>
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">🚛 FleetPro</div>
+    <a href="#dashboard" data-p="dashboard"><i class="fa-solid fa-gauge-high"></i>Dashboard</a>
+    <a href="#vehicles" data-p="vehicles"><i class="fa-solid fa-truck"></i>Vehicles</a>
+    <a href="#drivers" data-p="drivers"><i class="fa-solid fa-id-card"></i>Drivers</a>
+    <a href="#assignments" data-p="assignments"><i class="fa-solid fa-link"></i>Assignments</a>
+    <a href="#maintenance" data-p="maintenance"><i class="fa-solid fa-screwdriver-wrench"></i>Maintenance</a>
+    <a href="#fuel" data-p="fuel"><i class="fa-solid fa-gas-pump"></i>Fuel</a>
+    <a href="#reports" data-p="reports"><i class="fa-solid fa-chart-column"></i>Reports</a>
+  </nav>
+  <div class="main">
+    <header class="top">
+      <button class="icon" id="menu" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+      <h2 id="title"></h2>
+      <input id="search" type="search" placeholder="Search this page">
+      <button class="icon" id="theme" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <span id="who" class="who"></span>
+      <button class="btn ghost" id="logout">Log out</button>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
